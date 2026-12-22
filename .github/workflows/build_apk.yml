@@ -75,7 +75,7 @@ jobs:
           cp _backup/pubspec.yaml ./pubspec.yaml
           rm -rf _backup
           sed -i -E 's/compileSdk(Version)?[[:space:]]*=?[[:space:]]*[^[:space:]]+/compileSdk = 36/g' android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true
-          grep -n "compileSdk" android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true
+          sed -i '/allprojects/i subprojects { afterEvaluate { (extensions.findByName("android") as? com.android.build.api.dsl.LibraryExtension)?.compileSdk = 36; (extensions.findByName("android") as? com.android.build.api.dsl.ApplicationExtension)?.compileSdk = 36 } }' android/build.gradle.kts 2>/dev/null || true          
         
       - name: Compile Rust Core (.so) for Android ABIs
         working-directory: rust_core
