@@ -74,7 +74,8 @@ jobs:
           cp -r _backup/lib ./lib
           cp _backup/pubspec.yaml ./pubspec.yaml
           rm -rf _backup
-          sed -i 's/android:label="tella_extractor"/android:label="Tella"/g' android/app/src/main/AndroidManifest.xml
+          sed -i 's/compileSdk = .*/compileSdk = 36/g; s/compileSdkVersion .*/compileSdkVersion 36/g' android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true
+          
 
       - name: Compile Rust Core (.so) for Android ABIs
         working-directory: rust_core
